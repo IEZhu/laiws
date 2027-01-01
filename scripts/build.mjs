@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 const SITE = new URL("../", import.meta.url);
 const HOST = "https://laiws.ai";
 const REPO = "https://github.com/IEZhu/laiws";
-const RULE = "https://github.com/IEZhu/Agents/blob/main/rules/rule-human-decides.mdc";
+// Until the January release of Agents-Core is out the rule is read here. Then this goes back to IEZhu/Agents and rules/ goes away.
+export const RULE = `${REPO}/blob/main/rules/rule-human-decides.mdc`;
 const MARKS = ["<0", "1", "2", "3", "4"];
 const escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // The one name of a file in the text is a link to that file.

@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import worker from "../src/index.js";
 import { LANGUAGES } from "../src/languages.js";
 import { pickLanguage } from "../src/language.js";
-import { build, copiedText, lawText, readLanguages } from "../scripts/build.mjs";
+import { RULE, build, copiedText, lawText, readLanguages } from "../scripts/build.mjs";
 
 const SITE = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, SITE), "utf8");
@@ -53,7 +53,10 @@ test("the copied text is the laws, then where they come from and the file they n
   assert.ok(text.startsWith(lawText(english)));
   const source = text.slice(lawText(english).length);
   assert.match(source, /Agents-Core, https:\/\/agents-core\.ai\./);
-  assert.match(source, /`human-decides` is this rule: https:\/\/github\.com\/IEZhu\/Agents\/blob\/main\/rules\/rule-human-decides\.mdc/);
+  assert.ok(source.includes(`\`human-decides\` is this rule: ${RULE}`));
+  // A link to a file of this repository must lead to one that is here.
+  const own = RULE.match(/^https:\/\/github\.com\/IEZhu\/laiws\/blob\/main\/(.+)$/);
+  if (own) assert.match(read(own[1]), /^name: human-decides$/m);
 });
 
 test("the pages are built from the texts, and no old page is left", () => {
