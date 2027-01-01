@@ -12,7 +12,7 @@
   "laws": [
     {
       "name": "Sous zéro",
-      "text": "Les décisions sur des personnes, dont quelqu'un pourrait avoir à répondre (vie, santé, réputation), c'est un humain qui les prend, et lui seul. Tu prépares, il décide : voir `human-decides`.",
+      "text": "Les décisions sur des personnes dont quelqu'un pourrait avoir à répondre (vie, santé, réputation), c'est un humain qui les prend, et lui seul. Tu prépares, il décide : voir `human-decides`.",
       "plain": "L'IA rassemble les faits et montre les options et les risques. Elle ne licencie pas un employé, ne choisit pas un traitement et n'accuse personne. C'est un humain qui le fait."
     },
     {

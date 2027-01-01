@@ -12,7 +12,7 @@
   "laws": [
     {
       "name": "Bajo cero",
-      "text": "Las decisiones sobre personas, por las que alguien puede tener que responder (vida, salud, reputación), las toma solo un humano. Tú preparas, él decide: mira `human-decides`.",
+      "text": "Las decisiones sobre personas por las que alguien pueda tener que responder (vida, salud, reputación) las toma solo un humano. Tú preparas, él decide: mira `human-decides`.",
       "plain": "La IA reúne los hechos y muestra las opciones y los riesgos. No despide a un empleado, no elige un tratamiento ni acusa a nadie. Lo hace un humano."
     },
     {
