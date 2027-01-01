@@ -1,0 +1,132 @@
+/* The top edge of the dark field is zero. The name stands on it, the law below zero hangs under it.
+   From there size keeps the order: every law is set smaller than the one before, on one measure.
+   Ink speaks to the AI, the second colour speaks to the reader. */
+:root{
+  --ground:#f7f9fa;--ink:#12222c;--quiet:#52646f;--you:#00688a;--line:#c5d1d7;
+  --field:#0e2a3a;--field-ink:#eef7fb;--field-you:#a9c8d6;--ice:#7fd6f2;
+  --to-night:inline-flex;--to-day:none;color-scheme:light;
+  --gutter:clamp(1.25rem,5.2vw,4.5rem);--body:1.0625rem;--lh:1;--size:1;--serif-lh:1;--small-serif:1.125rem;
+  --sans:"laiws sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+  --serif:"laiws serif",Georgia,"Noto Serif",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ground:#0d1418;--ink:#e6eef2;--quiet:#9db0ba;--you:#7fd0ea;--line:#2d3f49;--field:#123a50;--to-night:none;--to-day:inline-flex;color-scheme:dark}}
+:root[data-theme=dark]{
+  --ground:#0d1418;--ink:#e6eef2;--quiet:#9db0ba;--you:#7fd0ea;--line:#2d3f49;--field:#123a50;--to-night:none;--to-day:inline-flex;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 var(--body)/calc(1.5*var(--lh)) var(--sans);overflow-wrap:break-word;text-wrap:pretty}
+/* Two voices. What is said to the AI is set in the sans, what is said to the reader in the serif. */
+.say,.lead,.why,.voice,.plain,main>section p,footer p{font-family:var(--serif);line-height:calc(1.55*var(--lh)*var(--serif-lh))}
+/* Scripts with tall or square letters need more air, and some a little less size. */
+:root:lang(ja){--lh:1.16;--size:.92;--body:1rem;--sans:"laiws sans","laiws sans jp","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--serif:"laiws serif","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+:root:lang(ko){--lh:1.14;--size:.94;--sans:"laiws sans","laiws sans kr","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--serif:"laiws serif","laiws serif kr","Apple Myungjo",Batang,serif}
+:root:lang(zh){--lh:1.16;--size:.94;--sans:"laiws sans sc","laiws sans","PingFang SC","Microsoft YaHei",sans-serif;--serif:"laiws serif","Songti SC","Noto Serif CJK SC",SimSun,serif}
+:root:is(:lang(th),:lang(hi),:lang(mr),:lang(bn),:lang(pa),:lang(gu),:lang(ta),:lang(te)){--lh:1.16;--size:.94}
+:root:is(:lang(ar),:lang(fa)){--lh:1.16;--size:1.02;--body:1.125rem}
+:root:lang(ur){--lh:1.3;--size:1;--body:1.125rem;--serif-lh:1.25;--serif:"laiws serif ur","laiws serif","Noto Nastaliq Urdu",serif}
+/* Plex has no ɓ, ɗ and ƙ: Hausa is set in the fonts of the system. */
+:root:lang(ha){--sans:system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;--serif:"Times New Roman","Noto Serif",serif;--small-serif:1.1875rem}
+:root:lang(ja) body{line-break:strict}
+h1,h2,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:var(--you);text-decoration-thickness:.07em;text-underline-offset:.17em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.whole{white-space:nowrap}
+@supports (hyphenate-limit-chars:14 5 5){main{hyphens:auto;hyphenate-limit-chars:14 5 5}}
+.row{max-width:calc(76rem + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+
+/* Top */
+.top{display:flex;flex-direction:column;position:relative;padding-block-start:4.5rem}
+.title{order:1;display:flex;flex-direction:column;justify-content:space-between;row-gap:1rem;margin-block-start:2rem}
+.title h1{order:1;line-height:0}
+.title svg{display:block;position:relative;z-index:1;width:13rem;height:auto;overflow:visible;fill:currentColor}
+[dir=rtl] .title svg{margin-left:auto}
+.title .line{fill:none;stroke:currentColor}
+.title .ai{fill:var(--you);stroke:none;color:var(--you)}
+.title .under{fill:var(--ice)}
+.say{max-width:24rem;color:var(--quiet)}
+.say span:first-child{color:var(--ink)}
+.lead{max-width:20em;font-size:clamp(1.5rem,1.25rem + 1.1vw,2.25rem);line-height:calc(1.2*var(--lh));letter-spacing:-.01em;text-wrap:balance}
+.why,.voice,.order{max-width:36em;margin-block-start:1rem}
+.why,.voice,main>section p,footer p{font-size:var(--small-serif)}
+.order{margin-block-start:0;font-weight:700}
+
+/* Theme and language */
+.tools{position:absolute;inset-block-start:1rem;inset-inline-end:var(--gutter);display:flex;align-items:center;gap:1.25rem}
+.theme{display:inline-flex;min-height:2.75rem;padding:0;border:0;background:none;color:var(--quiet);font:inherit;cursor:pointer}
+.theme:hover{color:var(--ink)}
+.theme span{align-items:center;gap:.4em}
+.to-night{display:var(--to-night)}
+.to-day{display:var(--to-day)}
+.theme svg{width:1em;height:1em;fill:currentColor}
+.theme .rays{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.languages{position:relative}
+.languages summary{display:flex;align-items:center;gap:.5em;min-height:2.75rem;cursor:pointer;list-style:none}
+.languages summary::-webkit-details-marker{display:none}
+.languages summary span{color:var(--quiet)}
+.languages summary::after{content:"";width:.45em;height:.45em;border:solid;border-width:0 .12em .12em 0;transform:translateY(-.12em) rotate(45deg)}
+.languages[open] summary::after{transform:translateY(.1em) rotate(225deg)}
+.languages ul{position:absolute;inset-block-start:100%;font-family:system-ui,sans-serif;z-index:2;inset-inline-end:0;width:min(44rem,100vw - 2*var(--gutter));columns:9.5rem;column-gap:1rem;padding:.75rem;background:var(--ground);border:2px solid var(--you)}
+.languages li{break-inside:avoid}
+.languages a{display:block;padding-block:.35rem;line-height:1.35;text-decoration:none}
+.languages a:hover{text-decoration:underline}
+.languages small{display:block;color:var(--quiet);font-size:.8125rem}
+.languages [aria-current]{color:var(--ink);font-weight:700}
+
+/* The laws. One measure for all, counted in letters: the type shrinks and the block narrows with it. */
+.law{font-size:max(var(--body),var(--s)*var(--size));line-height:calc(var(--l)*var(--lh))}
+.law:nth-child(1){--s:clamp(1.8125rem,1.337rem + 2.39vw,3.25rem);--l:1.16}
+.law:nth-child(2){--s:clamp(1.53125rem,1.276rem + 1.41vw,2.40625rem);--l:1.2}
+.law:nth-child(3){--s:clamp(1.34375rem,1.2rem + .85vw,1.875rem);--l:1.26}
+.law:nth-child(4){--s:clamp(1.21875rem,1.1rem + .5vw,1.5rem);--l:1.34}
+.law:nth-child(5){--s:clamp(1.125rem,1.06rem + .24vw,1.25rem);--l:1.42}
+.law .row{padding-block:1.2em}
+.law h2{font-size:1em;line-height:inherit;font-weight:700}
+.words{max-width:22em}
+.law:nth-child(-n+2){letter-spacing:-.012em}
+.plain{max-width:34em;margin-block-start:.9rem;color:var(--you);font-size:var(--small-serif);letter-spacing:0}
+/* The number of a law, so that one can say "law 3". */
+.mark{display:inline-block;font-weight:700;min-width:1.7em;margin-inline-end:.35em;padding:.12em .4em;border:1px solid var(--line);color:var(--you);font-size:max(.9375rem,.42em);line-height:1.35;letter-spacing:0;text-align:center;vertical-align:.28em}
+.law:nth-child(5) .mark{vertical-align:.1em}
+.law:nth-child(1){background:var(--field);color:var(--field-ink)}
+.law:nth-child(1) .row{padding-block:.75em 1.2em}
+.law:nth-child(1) .plain{color:var(--field-you)}
+.law:nth-child(1) a{color:inherit}
+.law:nth-child(1) .mark{border-color:var(--ice);background:var(--ice);color:var(--field);font-weight:700}
+/* The border between the two: what the AI does, and what stays with a human. */
+.border{display:grid;justify-items:start;width:fit-content;margin-block:1.1rem 1.4rem;font-size:var(--body);line-height:calc(1.4*var(--lh));letter-spacing:0}
+.border span{width:100%;padding:.55rem 1rem}
+.border span:first-child{border:1px dashed var(--field-you);border-block-end:0;padding-block-end:1rem;color:var(--field-you)}
+.border span:last-child{border:1px solid var(--field-ink);border-block-start:4px solid var(--ice);padding-block-start:1.1rem;font-weight:700}
+.border .mark{z-index:1;margin:-.75rem 1rem;font-size:.9375rem;vertical-align:0}
+
+/* After the laws */
+main>section{padding-block:1rem}
+main>section:first-of-type{margin-block-start:4rem}
+main>section h2{font-size:1em;line-height:inherit;font-weight:700}
+main>section p,footer p{max-width:36em}
+footer{padding-block:2.5rem 4rem}
+.approved{color:var(--you)}
+/* Copy. Without a script it opens the English text, to be copied by hand. */
+.take{margin-block-start:1rem}
+.take summary,section button{display:inline-block;min-height:2.75rem;padding:.7rem 1.1rem;border:0;border-radius:0;background:var(--field);color:var(--field-ink);font:inherit;font-weight:700;text-align:start;cursor:pointer;list-style:none}
+.take summary::-webkit-details-marker{display:none}
+.take summary:hover,section button:hover{text-decoration:underline;text-underline-offset:.2em}
+.take summary:focus-visible,section button:focus-visible{outline-color:var(--you)}
+section button{margin-block-start:1rem}
+pre{max-width:36em;margin:1rem 0 0;font:inherit;white-space:pre-wrap}
+[hidden]{display:none}
+.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (min-width:60rem){
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:2rem;align-items:baseline}
+  .row>*{grid-column:2}
+  .row>:is(h2,.title,.name){grid-column:1}
+  .top{grid-template-rows:repeat(4,auto) 1fr;padding-block-start:5rem}
+  .title{grid-row:1/6;align-self:stretch;row-gap:2rem;margin:0;padding-block-start:.6rem}
+  .title svg{width:100%}
+  .lead{grid-row:1}.why{grid-row:2}.voice{grid-row:3}
+  .order{grid-row:4;padding-block-end:2.25rem}
+}
