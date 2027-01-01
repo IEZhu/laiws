@@ -48,15 +48,17 @@ test("the English laws are the approved text, word for word", () => {
   assert.equal(createHash("sha256").update(lawText(english).trim()).digest("hex"), "17d3d5b7a2347db88fa48f96f441edf8601d902111d686f41d4d6722aa84548f");
 });
 
-test("the copied text is the laws, then where they come from and the file they name", () => {
+test("the copied text is the five laws for any AI, and names no product and no file", () => {
   const text = copiedText(english);
-  assert.ok(text.startsWith(lawText(english)));
-  const source = text.slice(lawText(english).length);
-  assert.match(source, /Agents-Core, https:\/\/agents-core\.ai\./);
-  assert.ok(source.includes(`\`human-decides\` is this rule: ${RULE}`));
-  // A link to a file of this repository must lead to one that is here.
+  assert.equal(text, lawText(english).replace(": see `human-decides`.", "."));
+  assert.match(text, /You prepare, they decide\.\n/);
+  assert.doesNotMatch(text, /Agents-Core|human-decides|https?:|`/);
+});
+
+test("the link to the rule leads to a file that is here, or to Agents-Core", () => {
   const own = RULE.match(/^https:\/\/github\.com\/IEZhu\/laiws\/blob\/main\/(.+)$/);
   if (own) assert.match(read(own[1]), /^name: human-decides$/m);
+  else assert.match(RULE, /^https:\/\/github\.com\/IEZhu\/Agents\/blob\/main\//);
 });
 
 test("the pages are built from the texts, and no old page is left", () => {

@@ -24,9 +24,9 @@ export function lawText(english) {
   return `# laiws\n\n${english.order}\n\n${english.laws.map(({ name, text }) => `- **${name}.** ${text}`).join("\n")}\n`;
 }
 
-/** What the button copies: the laws, where they come from, and the address of the one file they name. */
+/** What the button copies: the laws alone, for any AI. The file that the law below zero names is not at hand there. */
 export function copiedText(english) {
-  return `${lawText(english)}\nFrom Agents-Core, https://agents-core.ai. In other languages: ${HOST}\n\`human-decides\` is this rule: ${RULE}\n`;
+  return lawText(english).replace(": see `human-decides`.", ".");
 }
 
 // Keeps together what a reader takes as one word. Spans only: the characters stay as approved.
