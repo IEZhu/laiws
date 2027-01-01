@@ -6,8 +6,7 @@ import { fileURLToPath } from "node:url";
 const SITE = new URL("../", import.meta.url);
 const HOST = "https://laiws.ai";
 const REPO = "https://github.com/IEZhu/laiws";
-// Until the January release of Agents-Core is out the rule is read here. Then this goes back to IEZhu/Agents and rules/ goes away.
-export const RULE = `${REPO}/blob/main/rules/rule-human-decides.mdc`;
+export const RULE = `${REPO}/blob/main/rules/human-decides.mdc`;
 const MARKS = ["<0", "1", "2", "3", "4"];
 const escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // The one name of a file in the text is a link to that file.
@@ -24,9 +23,13 @@ export function lawText(english) {
   return `# laiws\n\n${english.order}\n\n${english.laws.map(({ name, text }) => `- **${name}.** ${text}`).join("\n")}\n`;
 }
 
-/** What the button copies: the laws alone, for any AI. The file that the law below zero names is not at hand there. */
-export function copiedText(english) {
-  return lawText(english).replace(": see `human-decides`.", ".");
+/**
+ * The whole set as one file, https://laiws.ai/laiws.mdc, for any AI: the five laws, and in full the rule that the law
+ * below zero names. The button copies the same text. `alwaysApply` is how editors that read .mdc files keep a rule on.
+ */
+export function wholeSet(english) {
+  const rule = readFileSync(new URL("rules/human-decides.mdc", SITE), "utf8").replace(/^---\n[\s\S]*?\n---\n# .*\n\n/, "");
+  return `---\ndescription: Five laws for an AI that works for people. Follow all of them; in a clash, the earlier wins.\nalwaysApply: true\n---\n${lawText(english)}\n## human-decides\n\n${rule}`;
 }
 
 // Keeps together what a reader takes as one word. Spans only: the characters stay as approved.
@@ -113,8 +116,9 @@ ${t.laws.map(law).join("\n")}
     <p>${text(t.use)}</p>
     <details class="take" data-copied="${escape(t.copied)}">
       <summary>${escape(t.copy)}</summary>
-      <pre lang="en" dir="ltr" translate="no">${escape(copiedText(english))}</pre>
+      <pre lang="en" dir="ltr" translate="no">${escape(wholeSet(english))}</pre>
     </details>
+    <p class="file"><a href="/laiws.mdc" lang="en" dir="ltr" translate="no">laiws.ai/laiws.mdc</a></p>
   </div>
 </section>
 <section class="row">
@@ -143,6 +147,7 @@ export function build() {
   const files = Object.fromEntries(all.map((t) => [`public/${t.code}.html`, page(t, all, english)]));
   files["src/languages.js"] = `// Written by scripts/build.mjs.\nexport const LANGUAGES = ${JSON.stringify(all.map(({ code }) => code).sort())};\n`;
   files["public/sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", ...all.map(({ code }) => code)].map((code) => `<url><loc>${HOST}/${code}</loc></url>`).join("\n")}\n</urlset>\n`;
+  files["public/laiws.mdc"] = wholeSet(english);
   files["public/robots.txt"] = `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\n`;
   return files;
 }

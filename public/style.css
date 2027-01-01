@@ -117,6 +117,8 @@ footer{padding-block:2.5rem 4rem}
 .take summary:focus-visible,section button:focus-visible{outline-color:var(--you)}
 section button{margin-block-start:1rem}
 pre{max-width:36em;margin:1rem 0 0;font:inherit;white-space:pre-wrap}
+.file{margin-block-start:.75rem}
+main>section .file{font-family:var(--sans);font-size:var(--body)}
 [hidden]{display:none}
 .heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 

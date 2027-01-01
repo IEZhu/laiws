@@ -20,6 +20,10 @@ export default {
     if (home) url.pathname = `/${pickLanguage(request.headers.get("Accept-Language"))}`;
     const response = secure(await env.ASSETS.fetch(new Request(url, request)));
     response.headers.set("Content-Security-Policy", POLICY);
+    if (url.pathname === "/laiws.mdc" && response.ok) { // read by people in a browser and by programs from any page
+      response.headers.set("Content-Type", "text/plain; charset=utf-8");
+      response.headers.set("Access-Control-Allow-Origin", "*");
+    }
     if (home) {
       response.headers.set("Vary", "Accept-Language");
       response.headers.set("Cache-Control", "private, max-age=0, must-revalidate");

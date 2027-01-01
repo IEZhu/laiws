@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import worker from "../src/index.js";
 import { LANGUAGES } from "../src/languages.js";
 import { pickLanguage } from "../src/language.js";
-import { RULE, build, copiedText, lawText, readLanguages } from "../scripts/build.mjs";
+import { RULE, build, lawText, readLanguages, wholeSet } from "../scripts/build.mjs";
 
 const SITE = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, SITE), "utf8");
@@ -48,17 +48,22 @@ test("the English laws are the approved text, word for word", () => {
   assert.equal(createHash("sha256").update(lawText(english).trim()).digest("hex"), "17d3d5b7a2347db88fa48f96f441edf8601d902111d686f41d4d6722aa84548f");
 });
 
-test("the copied text is the five laws for any AI, and names no product and no file", () => {
-  const text = copiedText(english);
-  assert.equal(text, lawText(english).replace(": see `human-decides`.", "."));
-  assert.match(text, /You prepare, they decide\.\n/);
-  assert.doesNotMatch(text, /Agents-Core|human-decides|https?:|`/);
+test("the whole set is the laws and the rule they name, for any AI, and the button copies the same file", () => {
+  const text = read("public/laiws.mdc");
+  assert.equal(text, wholeSet(english));
+  assert.match(text, /^---\ndescription: [^\n]+\nalwaysApply: true\n---\n# laiws\n/);
+  assert.ok(text.includes(lawText(english)));
+  const rule = read("rules/human-decides.mdc").split("---\n")[2].trim().split("\n").slice(2).join("\n");
+  assert.ok(rule.length > 1500 && text.endsWith(`\n## human-decides\n\n${rule}\n`));
+  // It is for everyone: no product, no address and no tool that only one server has.
+  assert.doesNotMatch(text, /Agents-Core|https?:|decision_|signer_|passkey/);
+  const shown = read("public/en.html").match(/<pre[^>]*>([\s\S]*?)<\/pre>/)[1].replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n));
+  assert.equal(shown, text);
 });
 
-test("the link to the rule leads to a file that is here, or to Agents-Core", () => {
-  const own = RULE.match(/^https:\/\/github\.com\/IEZhu\/laiws\/blob\/main\/(.+)$/);
-  if (own) assert.match(read(own[1]), /^name: human-decides$/m);
-  else assert.match(RULE, /^https:\/\/github\.com\/IEZhu\/Agents\/blob\/main\//);
+test("the rule has the text a human approved", () => {
+  const own = RULE.match(/^https:\/\/github\.com\/IEZhu\/laiws\/blob\/main\/(.+)$/)[1];
+  assert.equal(createHash("sha256").update(read(own)).digest("hex"), "58a2611bb5ad4dfe86546d87b96408ca0e435ab778c8ded69a77dd3e69633b32");
 });
 
 test("the pages are built from the texts, and no old page is left", () => {
@@ -124,6 +129,12 @@ test("the worker serves the home page by language and the others by address", as
   assert.equal(home.headers.get("vary"), "Accept-Language");
   assert.match(home.headers.get("content-security-policy"), /default-src 'none'.*font-src 'self'/);
   assert.equal(home.headers.get("x-content-type-options"), "nosniff");
+});
+
+test("the whole set opens as text, from any page", async () => {
+  const response = await worker.fetch(new Request("https://laiws.ai/laiws.mdc"), assets());
+  assert.equal(response.headers.get("content-type"), "text/plain; charset=utf-8");
+  assert.equal(response.headers.get("access-control-allow-origin"), "*");
 });
 
 test("the worker answers other hosts with a redirect and refuses odd requests", async () => {
